@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../adk-samples/python/agents/travel-concierge"
+		}
+	],
+	"settings": {
+		"git.ignoreLimitWarning": true
+	}
+}
