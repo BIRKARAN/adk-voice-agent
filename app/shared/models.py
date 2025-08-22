@@ -98,7 +98,7 @@ class JobSearchParameters(BaseModel):
     job_type: Optional[str] = None
     keywords: List[str] = []
     contextual_filters: List[str] = []
-    
+
     # Location keys mapping
     CITY_MAPPING: ClassVar[Dict[str, str]] = {
         "delhi": "1_LOCATION",
@@ -108,7 +108,7 @@ class JobSearchParameters(BaseModel):
         "gurgaon": "8_LOCATION",
         "greater noida": "222_LOCATION",
     }
-    
+
     # Job role keys mapping
     ROLE_MAPPING: ClassVar[Dict[str, str]] = {
         "delivery": "28",
@@ -138,11 +138,11 @@ class JobSearchParameters(BaseModel):
         "plumber": "40",
         "mechanic": "41",
     }
-    
+
     # Salary mapping
     SALARY_MAPPING: ClassVar[Dict[int, str]] = {
         5000: "5000",
-        10000: "10000", 
+        10000: "10000",
         20000: "20000",
         30000: "30000",
         40000: "40000",
@@ -152,9 +152,9 @@ class JobSearchParameters(BaseModel):
 
 class APIConfig(BaseModel):
     """Configuration for JobHai API"""
-    base_url: str = "http://10.20.81.91:8083"
+    base_url: str = "http://10.10.146.50:4000"
     endpoint: str = "/jobs/v4/get-jobs"
-    
+
     # Required headers
     device_id: str = "141e34f9-a954-498b-9538-6ea81dea1acc"
     source: str = "APP"
@@ -165,8 +165,8 @@ class APIConfig(BaseModel):
     session_id: str = "eb7d4800-8507-4148-b7ff-ec95f43f70ca"
     referer: str = "https://www.jobhai.com"
     cookie: str = "source=JsApp/230040712"
-    authorization: str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjp7InVzZXJfaWQiOjE5NTM4MTE4NDksInN0YXR1cyI6InZlcmlmaWVkIiwidHlwZSI6IkFVVEgifSwiaWF0IjoxNzUzODA1NjMzLCJleHAiOjE3NTYzOTc2MzN9.soCYMmE1pKRiZKL_3mGjsO3VZsVFVKLcgfAkc1-ZfNk"
-    
+    authorization: str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjp7InVzZXJfaWQiOjkzNjExMDMsInN0YXR1cyI6InZlcmlmaWVkIn0sImlhdCI6MTc1MTI2MzQ1NSwiZXhwIjoxNzgyNzk5NDU1fQ.b6vPqAAJIWMmuGpy8WP6yDIIQhOQzBIx2WCdwirF5Bs"
+
     def get_headers(self) -> Dict[str, str]:
         """Get complete headers for API request"""
         return {
@@ -185,4 +185,4 @@ class APIConfig(BaseModel):
             "Connection": "close",
             "authorization": self.authorization,
             "Content-Type": "application/json",
-        } 
+        }

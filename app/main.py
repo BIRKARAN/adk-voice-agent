@@ -59,9 +59,10 @@ def start_agent_session(session_id, is_audio=False):
     # Create run config with basic settings
     config = {"response_modalities": [modality], "speech_config": speech_config}
 
-    # Add output_audio_transcription when audio is enabled to get both audio and text
+    # Add both input and output audio transcription when audio is enabled
     if is_audio:
-        config["output_audio_transcription"] = {}
+        config["input_audio_transcription"] = {}  # Enable voice-to-text transcription
+        config["output_audio_transcription"] = {}  # Enable text output alongside audio
 
     run_config = RunConfig(**config)
 
@@ -85,6 +86,10 @@ async def agent_to_client_messaging(
         async for event in live_events:
             if event is None:
                 continue
+
+            # Debug: Log all events for voice mode debugging
+            if hasattr(event, 'input_audio_transcription') and event.input_audio_transcription:
+                print(f"🎤 [VOICE TRANSCRIPTION]: {event.input_audio_transcription}")
 
             # If the turn complete or interrupted, send it
             if event.turn_complete or event.interrupted:
@@ -162,7 +167,7 @@ async def client_to_agent_messaging(
             live_request_queue.send_realtime(
                 types.Blob(data=decoded_data, mime_type=mime_type)
             )
-            print(f"[CLIENT TO AGENT]: audio/pcm: {len(decoded_data)} bytes")
+            print(f"🎤 [CLIENT TO AGENT]: Received audio/pcm: {len(decoded_data)} bytes (transcription will be processed by ADK)")
 
         else:
             raise ValueError(f"Mime type not supported: {mime_type}")
@@ -174,7 +179,7 @@ async def client_to_agent_messaging(
 
 app = FastAPI()
 
-STATIC_DIR = Path("static")
+STATIC_DIR = Path("app/static")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 

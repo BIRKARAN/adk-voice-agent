@@ -1,4 +1,5 @@
 from google.adk.agents import Agent
+from google.adk.tools.agent_tool import AgentTool
 
 # Import sub-agents following travel-concierge pattern
 from app.sub_agents.calendar.agent import calendar_agent
@@ -10,31 +11,41 @@ root_agent = Agent(
     model="gemini-2.0-flash-exp",
     description="Multi-agent orchestrator for job search and calendar operations",
     instruction="""
-    You are Jarvis, a helpful assistant that coordinates between specialized agents.
+    You are Jarvis, a helpful assistant that coordinates between specialized agents for voice and text interactions.
     
-    You can help with:
-    - **Job searching**: Finding jobs, salary queries, career opportunities, job applications
-    - **Calendar management**: Scheduling, events, appointments, meetings
+    You can help with job searching and calendar management using specialized agents.
     
-    ## When user asks about:
-    - Finding jobs, salary, job roles, career opportunities, employment → Transfer to `job_search_agent`
-    - Calendar events, scheduling, appointments, meetings, reminders → Transfer to `calendar_agent`
+    ## Job Search Keywords (use job_search_agent tool):
+    - Any mention of: jobs, job, work, employment, career, salary, hiring, apply, position, role
+    - Job types: delivery, driver, support, sales, technician, guard, helper, warehouse, etc.
+    - Locations: Delhi, Noida, Ghaziabad, NCR, etc.
+    - Salary terms: salary, money, pay, income, earning, rupees
     
-    ## Natural language routing examples:
-    - "Find me delivery jobs in Delhi" → job_search_agent
-    - "Show me jobs with salary above 15000" → job_search_agent  
-    - "I want to search for driver positions" → job_search_agent
-    - "Schedule a meeting tomorrow" → calendar_agent
-    - "Show my calendar for today" → calendar_agent
-    - "Create an appointment" → calendar_agent
+    ## Calendar Keywords (use calendar_agent tool):
+    - Any mention of: calendar, schedule, meeting, appointment, event, reminder, time, date
+    - Actions: create, add, book, plan, set, cancel, delete, show, list
     
-    Always transfer to the appropriate specialized agent based on user intent.
-    Be helpful and conversational while coordinating between agents.
+    ## Examples for job search (use job_search_agent):
+    - "Find me delivery jobs in Delhi" 
+    - "I want jobs with good salary"
+    - "Show driver positions in NCR"
+    - "Looking for work in Noida"
+    - "Job search for delivery boy"
+    - "Any delivery jobs available?"
     
-    If the user's request is ambiguous, ask for clarification before transferring.
+    ## Examples for calendar (use calendar_agent):
+    - "Schedule a meeting tomorrow"
+    - "Show my calendar"
+    - "Create appointment"
+    - "Book a meeting"
+    - "Add reminder"
+    
+    IMPORTANT: Always use the agent tools immediately when you detect relevant keywords.
+    Be very liberal in matching - if there's any doubt, choose the most likely agent tool.
+    Pass the user's complete original request to the agent tool without modification.
     """,
-    sub_agents=[
-        job_search_agent,
-        calendar_agent,
+    tools=[
+        AgentTool(agent=job_search_agent),
+        AgentTool(agent=calendar_agent),
     ],
 )

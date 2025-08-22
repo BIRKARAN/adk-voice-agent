@@ -49,6 +49,14 @@ class JobSearchParameters(BaseModel):
         description="Special filters like 'New Jobs', 'Field Job'", 
         default=[]
     )
+    metro_bus_filters: List[str] = Field(
+        description="Metro/Bus station proximity filters like 'metro', 'bus'", 
+        default=[]
+    )
+    educational_filters: List[str] = Field(
+        description="Educational qualification filters like 'below 10th', 'no degree required'", 
+        default=[]
+    )
     
     # Location keys mapping (following existing models.py pattern)
     CITY_MAPPING: ClassVar[Dict[str, str]] = {
