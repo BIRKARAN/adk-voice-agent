@@ -151,7 +151,7 @@ class JobSearchParameters(BaseModel):
 
 
 class APIConfig(BaseModel):
-    """Configuration for JobHai API"""
+    """Configuration for JobHai Search API"""
     base_url: str = "http://10.10.146.50:4000"
     endpoint: str = "/jobs/v4/get-jobs"
 
@@ -166,6 +166,72 @@ class APIConfig(BaseModel):
     referer: str = "https://www.jobhai.com"
     cookie: str = "source=JsApp/230040712"
     authorization: str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjp7InVzZXJfaWQiOjkzNjExMDMsInN0YXR1cyI6InZlcmlmaWVkIn0sImlhdCI6MTc1MTI2MzQ1NSwiZXhwIjoxNzgyNzk5NDU1fQ.b6vPqAAJIWMmuGpy8WP6yDIIQhOQzBIx2WCdwirF5Bs"
+
+    def get_headers(self) -> Dict[str, str]:
+        """Get complete headers for API request"""
+        return {
+            "device-id": self.device_id,
+            "source": self.source,
+            "language": self.language,
+            "versionCode": self.version_code,
+            "X-TRANSACTION-ID": self.transaction_id,
+            "User-Agent": self.user_agent,
+            "Session-Id": self.session_id,
+            "Referer": self.referer,
+            "Cookie": self.cookie,
+            "Accept": "*/*",
+            "Accept-Language": "*",
+            "Accept-Encoding": "*",
+            "Connection": "close",
+            "authorization": self.authorization,
+            "Content-Type": "application/json",
+        }
+
+
+class JobApplyAPIConfig(BaseModel):
+    """Configuration for JobHai Job Application API"""
+    base_url: str = "http://10.10.146.50:4000"
+    endpoint: str = "/jobs/v3/apply"
+
+    # # Required headers for job application API
+    # device_id: str = "2de48aa5-3de8-433f-8c24-e4f39975317c"
+    # source: str = "WEB"
+    # language: str = "en"
+    # transaction_id: str = "JS-WEB-9ccd8f54-7dbb-42b9-bd84-bd29c2d6c6d8"
+    # authorization: str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjp7InVzZXJfaWQiOjE5NTM4MTE5NDEsInN0YXR1cyI6InZlcmlmaWVkIn0sImlhdCI6MTc1NTU4NDEzNCwiZXhwIjoxNzg3MTIwMTM0fQ.gDW8tNjH3VPJBJtHkaQos4dQV0d7vXtxfaUnfBNooCU"
+    # referer: str = "https://www.jobhai.com"
+    # origin: str = "http://10.20.81.93:22000"
+
+    # Required headers
+    device_id: str = "141e34f9-a954-498b-9538-6ea81dea1acc"
+    source: str = "APP"
+    language: str = "en"
+    version_code: str = "230040712"
+    transaction_id: str = "JsApp-68a82c7f-7888-4b5d-ba77-de5ac2534e53"
+    user_agent: str = "JsApp/230040712"
+    session_id: str = "eb7d4800-8507-4148-b7ff-ec95f43f70ca"
+    referer: str = "https://www.jobhai.com"
+    cookie: str = "source=JsApp/230040712"
+    authorization: str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkIjp7InVzZXJfaWQiOjkzNjExMDMsInN0YXR1cyI6InZlcmlmaWVkIn0sImlhdCI6MTc1MTI2MzQ1NSwiZXhwIjoxNzgyNzk5NDU1fQ.b6vPqAAJIWMmuGpy8WP6yDIIQhOQzBIx2WCdwirF5Bs"
+
+    # def get_headers(self) -> Dict[str, str]:
+    #     """Get complete headers for job application API request"""
+    #     return {
+    #         "Accept": "application/json, text/plain, */*",
+    #         "Accept-Language": "en-US,en;q=0.9,de;q=0.8,fi;q=0.7,it;q=0.6,sq;q=0.5",
+    #         "Authorization": self.authorization,
+    #         "Cache-Control": "no-cache",
+    #         "Connection": "keep-alive",
+    #         "Content-Type": "application/json;charset=UTF-8",
+    #         "Origin": self.origin,
+    #         "Pragma": "no-cache",
+    #         "Referer": self.referer,
+    #         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    #         "device-id": self.device_id,
+    #         "language": self.language,
+    #         "source": self.source,
+    #         "x-transaction-id": self.transaction_id
+    #     }
 
     def get_headers(self) -> Dict[str, str]:
         """Get complete headers for API request"""

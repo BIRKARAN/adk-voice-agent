@@ -166,6 +166,32 @@ function connectWebsocket() {
 }
 connectWebsocket();
 
+// Welcome message functionality
+function initializeWelcomeMessage() {
+  // Add click handlers to suggestion buttons
+  const suggestionBtns = document.querySelectorAll(".suggestion-btn");
+  suggestionBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const prompt = btn.getAttribute("data-prompt");
+      if (prompt && messageInput) {
+        messageInput.value = prompt;
+        messageInput.focus();
+        
+        // Auto-send the message
+        const event = new Event('submit');
+        messageForm.dispatchEvent(event);
+      }
+    });
+  });
+}
+
+// Initialize welcome message when DOM is loaded
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeWelcomeMessage);
+} else {
+  initializeWelcomeMessage();
+}
+
 // Add submit handler to the form
 function addSubmitHandler() {
   messageForm.onsubmit = function (e) {

@@ -302,6 +302,100 @@
         0%, 100% { transform: translateY(0); }
         50% { transform: translateY(-5px); }
       }
+
+      /* In-Chat Welcome Message Styles */
+      .welcome-message {
+        max-width: 100%;
+        margin-bottom: 20px;
+        border-left: 3px solid var(--primary-color);
+        background-color: #F8F9FA;
+        padding: 16px;
+        border-radius: 8px;
+      }
+
+      .welcome-message h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: 16px;
+        text-align: center;
+      }
+
+      .suggestions-compact {
+        margin-bottom: 0;
+      }
+
+      .suggestions-compact h4 {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-color);
+        margin: 12px 0 8px 0;
+      }
+
+      .suggestions-compact h4:first-child {
+        margin-top: 0;
+      }
+
+      .suggestion-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .suggestion-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 10px;
+        background-color: #E8F0FE;
+        border: 1px solid #E8EAED;
+        border-radius: 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text-color);
+        white-space: nowrap;
+      }
+
+      .suggestion-btn:hover {
+        background-color: #D2E3FC;
+        border-color: var(--primary-color);
+        transform: translateY(-1px);
+        box-shadow: 0 1px 4px rgba(66, 133, 244, 0.15);
+      }
+
+      .suggestion-btn:active {
+        transform: translateY(0);
+        background-color: #AECBFA;
+      }
+
+      /* Responsive adjustments for in-chat welcome */
+      @media (max-width: 600px) {
+        .welcome-message {
+          padding: 12px;
+        }
+
+        .welcome-message h3 {
+          font-size: 16px;
+          margin-bottom: 12px;
+        }
+
+        .suggestions-compact h4 {
+          font-size: 13px;
+          margin: 10px 0 6px 0;
+        }
+
+        .suggestion-btn {
+          padding: 4px 8px;
+          font-size: 11px;
+          border-radius: 12px;
+        }
+
+        .suggestion-buttons {
+          gap: 4px;
+        }
+      }
     </style>
   </head>
 
@@ -313,6 +407,29 @@
     
     <div class="chat-container">
       <div id="messages">
+        <!-- Welcome Message -->
+        <div id="welcome-message" class="welcome-message agent-message">
+          <div class="welcome-content">
+            <h3>What do you need help with today?</h3>
+            
+            <div class="suggestions-compact">
+              <h4>🔍 Job Search & Apply</h4>
+              <div class="suggestion-buttons">
+                <button class="suggestion-btn" data-prompt="Find delivery jobs in Delhi">🚚 Find delivery jobs</button>
+                <button class="suggestion-btn" data-prompt="Search for driver jobs with salary above 20000">🚗 Driver jobs</button>
+                <button class="suggestion-btn" data-prompt="Apply for job ID 5913585">📝 Apply to job</button>
+              </div>
+              
+              <h4>📢 Report & Feedback</h4>
+              <div class="suggestion-buttons">
+                <button class="suggestion-btn" data-prompt="Report fraud by recruiter with ID R123456">⚠️ Report fraud</button>
+                <button class="suggestion-btn" data-prompt="Recruiter phone 9876543210 misbehaved and asked for money">🚫 Report misconduct</button>
+                <button class="suggestion-btn" data-prompt="Recruiter asked me to pay fees for job ID 5913585">💰 Payment fraud</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
         <div id="typing-indicator" class="typing-indicator">
           <span></span>
           <span></span>
